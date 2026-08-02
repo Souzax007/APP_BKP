@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Cache de ferramentas e testes
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Artefatos gerados pela aplicação
+backups/
+temporario/
+logs/
+*.log
+historico_backups.json
+*.db
+*.sqlite3
+*.zip
+
+# Credenciais e dados sensíveis
+credenciais/
+credentials.json
+token.json
+client_secret*.json
+google-credentials*.json
+*.pem
+*.p12
+*.key
+*.crt
+.env
+.env.*
+
+# Configuração local específica do ambiente
+config.json
+
+# IDE / sistema operacional
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
