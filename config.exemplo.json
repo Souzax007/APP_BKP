@@ -1,0 +1,17 @@
+{
+  "pastas": [
+    "./minha-pasta-para-backup"
+  ],
+  "pasta_temporaria": "./temporario",
+  "pasta_destino": "./backups",
+  "arquivo_historico": "./historico_backups.json",
+  "arquivo_log": "./logs/backup.log",
+  "nome_pasta_drive": "Backups",
+  "google_drive": {
+    "ativado": false,
+    "nome_pasta": "Backups",
+    "pasta_id": "",
+    "arquivo_credenciais": "./credentials.json",
+    "arquivo_token": "./token.json"
+  }
+}

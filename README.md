@@ -4,13 +4,28 @@ Ferramenta Python para compactar pastas em ZIP, validar os arquivos, calcular SH
 
 ## Configuração
 
-Edite `config.json` antes de executar:
+O arquivo `config.json` contém caminhos e, opcionalmente, referências a credenciais locais; por isso, ele não é enviado ao Git. Comece criando-o a partir do modelo incluído no projeto:
 
-- `pastas`: lista de diretórios que serão incluídos no backup;
-- `pasta_destino`: onde os ZIPs serão salvos;
-- `arquivo_historico`: arquivo JSON com os resultados;
-- `arquivo_log`: arquivo de log;
-- `pasta_temporaria`: diretório de trabalho criado pela aplicação.
+```bash
+cp config.exemplo.json config.json
+```
+
+Em seguida, edite `config.json`, principalmente o item em `pastas`, e informe os caminhos que existem no seu computador. Os caminhos relativos (por exemplo, `./backups`) são resolvidos a partir da pasta onde está o `config.json`; também é possível usar caminhos absolutos.
+
+| Atributo | Para que serve |
+| --- | --- |
+| `pastas` | Lista não vazia de pastas de origem que serão compactadas. Cada item deve ser um caminho em texto; substitua `./minha-pasta-para-backup` pela pasta que deseja salvar. |
+| `pasta_temporaria` | Diretório de trabalho temporário usado durante a criação dos backups. |
+| `pasta_destino` | Diretório onde os arquivos ZIP gerados serão armazenados. |
+| `arquivo_historico` | Caminho do arquivo JSON que registra o resultado de cada execução. |
+| `arquivo_log` | Caminho do arquivo de log da aplicação. |
+| `nome_pasta_drive` | Nome padrão da pasta que será usada no Google Drive. É usado caso `google_drive.nome_pasta` não seja informado. |
+| `google_drive` | Objeto que concentra as configurações do envio opcional para o Google Drive. |
+| `google_drive.ativado` | Define se o envio ao Google Drive será feito após a criação do ZIP: `true` ativa e `false` desativa. |
+| `google_drive.nome_pasta` | Nome da pasta de destino no Google Drive. A aplicação a cria ou reutiliza quando não houver um ID informado. |
+| `google_drive.pasta_id` | ID de uma pasta já existente no Google Drive. Deixe vazio (`""`) para localizar ou criar uma pasta pelo nome. |
+| `google_drive.arquivo_credenciais` | Caminho do JSON de credenciais OAuth baixado do Google Cloud Console. |
+| `google_drive.arquivo_token` | Caminho do arquivo em que a autorização OAuth obtida será armazenada. |
 
 Em Linux, o nome do caminho diferencia maiúsculas e minúsculas. Adicione apenas origens que realmente existam no seu computador.
 
